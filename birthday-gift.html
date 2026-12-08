@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     خصّصها: انزل إلى وسم <script> في الأسفل وعدّل كائن CONFIG
+     (الاسم، الرسالة، قسائم الهدايا، وتوقيت فتح الهدية).
+     ============================================================ */
+
+  :root{
+    --night:    #2A1330;
+    --night-2:  #43204F;
+    --rose:     #FF7FA3;
+    --rose-deep:#E04F7A;
+    --gold:     #FFD36B;
+    --gold-deep:#F2A93B;
+    --cream:    #FFF6EC;
+    --lavender: #C9B3F2;
+    --ink:      #4A2238;
+    --ink-soft: #7C5468;
+    --paper:    #FFFAF4;
+
+    --font-head: 'Aref Ruqaa', 'Cairo', serif;
+    --font-body: 'Cairo', system-ui, sans-serif;
+    --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    font-family: var(--font-body);
+    color: var(--cream);
+    background:
+      radial-gradient(circle at 50% 0%, var(--night-2), transparent 65%),
+      radial-gradient(circle at 10% 100%, rgba(255,127,163,.18), transparent 50%),
+      radial-gradient(circle at 95% 85%, rgba(201,179,242,.16), transparent 50%),
+      var(--night);
+    background-attachment: fixed;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,p{ margin:0; }
+
+  button{ font-family: var(--font-body); cursor:pointer; border:none; background:none; color:inherit; }
+  button:focus-visible, .gift:focus-visible, .candle:focus-visible, .coupon:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:4px;
+    border-radius:14px;
+  }
+
+  /* ---------- background layers ---------- */
+  .stars-bg, .balloons-bg{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .star{
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background: var(--gold);
+    opacity:.2;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{ opacity:.12; transform:scale(.8);} 50%{ opacity:.9; transform:scale(1.5);} }
+
+  .balloon{
+    position:absolute; bottom:-60px; opacity:.85;
+    animation: rise linear forwards;
+  }
+  @keyframes rise{
+    0%{ transform: translateY(0) translateX(0) rotate(-6deg); opacity:0; }
+    10%{ opacity:.85; }
+    100%{ transform: translateY(-115vh) translateX(var(--drift,30px)) rotate(8deg); opacity:0; }
+  }
+
+  #confetti{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:70; }
+
+  /* ---------- shell ---------- */
+  .app{
+    position:relative; z-index:1;
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding: 34px 18px 90px;
+  }
+  .scene{
+    width:100%; max-width:560px;
+    display:none; flex-direction:column; align-items:center; text-align:center;
+    animation: sceneIn .6s var(--ease-bounce) both;
+  }
+  .scene.active{ display:flex; }
+  @keyframes sceneIn{
+    from{ opacity:0; transform: translateY(20px) scale(.97); }
+    to{ opacity:1; transform:none; }
+  }
+
+  .eyebrow{
+    font-weight:700; font-size:.9rem; color: var(--gold);
+    background: rgba(255,211,107,.12);
+    padding:6px 16px; border-radius:999px;
+    margin-bottom:16px;
+  }
+  .scene-title{
+    font-family: var(--font-head); font-weight:700;
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height:1.45;
+    color: var(--cream);
+  }
+  .scene-title em{ font-style:normal; color: var(--rose); }
+  .scene-sub{ margin-top:10px; line-height:1.9; color: rgba(255,246,236,.78); font-size:1.02rem; }
+
+  .btn{
+    margin-top:26px;
+    font-family: var(--font-head); font-weight:700; font-size:1.2rem;
+    color: var(--night);
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    padding: 13px 30px; border-radius:999px;
+    box-shadow: 0 16px 28px -12px rgba(242,169,59,.6);
+    transition: transform .25s var(--ease-bounce);
+  }
+  .btn:hover{ transform: translateY(-3px) scale(1.04); }
+  .btn:active{ transform: scale(.96); }
+  .btn.ghost{
+    background: rgba(255,255,255,.08);
+    color: var(--cream);
+    box-shadow:none;
+    border:1.5px solid rgba(255,246,236,.3);
+    font-size:1.05rem;
+  }
+  .btn[hidden]{ display:none; }
+
+  /* ============================================================
+     SCENE 1 — GIFT BOX
+     ============================================================ */
+  .gift-wrap{ margin: 40px 0 26px; position:relative; }
+  .gift{
+    position:relative; width:190px; height:200px; cursor:pointer;
+    animation: giftBob 2.6s ease-in-out infinite;
+  }
+  @keyframes giftBob{ 0%,100%{ transform: translateY(0) rotate(-1.5deg);} 50%{ transform: translateY(-8px) rotate(1.5deg);} }
+  .gift.locked{ cursor:not-allowed; filter:saturate(.7); }
+
+  .gift-box{
+    position:absolute; bottom:0; left:8px; right:8px; height:136px;
+    background: linear-gradient(160deg, var(--rose), var(--rose-deep));
+    border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 24px 40px -18px rgba(0,0,0,.6);
+  }
+  .gift-box::before{
+    content:''; position:absolute; top:0; bottom:0; left:50%; width:34px; transform:translateX(-50%);
+    background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  }
+  .gift-lid{
+    position:absolute; top:22px; left:0; right:0; height:56px;
+    background: linear-gradient(160deg, #ff93b2, var(--rose));
+    border-radius: 10px;
+    box-shadow: 0 8px 14px -6px rgba(0,0,0,.4);
+    transition: transform .8s var(--ease-bounce), opacity .8s ease;
+    z-index:2;
+  }
+  .gift-lid::before{
+    content:''; position:absolute; top:0; bottom:0; left:50%; width:34px; transform:translateX(-50%);
+    background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  }
+  .gift-lid::after{
+    content:''; position:absolute; top:-26px; left:50%; width:54px; height:34px; transform:translateX(-50%);
+    border:9px solid var(--gold); border-radius:50%;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  .gift.open .gift-lid{ transform: translateY(-110px) rotate(-16deg); opacity:0; }
+  .gift-glow{
+    position:absolute; left:50%; top:60%; width:30px; height:30px; border-radius:50%;
+    transform: translate(-50%,-50%) scale(0);
+    background: radial-gradient(circle, #fff, var(--gold) 40%, transparent 70%);
+    opacity:0; z-index:1;
+  }
+  .gift.open .gift-glow{ animation: glow 1s ease-out forwards; }
+  @keyframes glow{ 0%{ transform: translate(-50%,-50%) scale(0); opacity:1;} 100%{ transform: translate(-50%,-50%) scale(14); opacity:0;} }
+
+  .hint{ font-weight:600; color: rgba(255,246,236,.7); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.55;} 50%{ opacity:1;} }
+
+  /* ============================================================
+     SCENE 2 — CAKE
+     ============================================================ */
+  .cake-stage{ margin: 34px 0 10px; display:flex; flex-direction:column; align-items:center; }
+
+  .candles{ display:flex; gap:30px; align-items:flex-end; height:84px; position:relative; z-index:3; }
+  .candle{
+    position:relative; width:14px; height:46px; border-radius:4px;
+    background: repeating-linear-gradient(135deg, #fff 0 6px, var(--rose) 6px 12px);
+    cursor:pointer;
+  }
+  .flame{
+    position:absolute; top:-30px; left:50%;
+    width:16px; height:28px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 72%, #fff7cf 0, #ffd36b 38%, #ff9a3c 72%, transparent 74%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    box-shadow: 0 0 26px 10px rgba(255,190,80,.5);
+    animation: flicker .28s ease-in-out infinite alternate;
+    transition: opacity .25s ease, transform .25s ease;
+    transform-origin: 50% 100%;
+  }
+  @keyframes flicker{
+    from{ transform: translateX(-50%) scale(1,1) rotate(-3deg); }
+    to{ transform: translateX(-50%) scale(.9,1.08) rotate(3deg); }
+  }
+  .candle.out .flame{ opacity:0; transform: translateX(-50%) scale(.1); animation:none; }
+  .smoke{
+    position:absolute; top:-18px; left:50%; width:10px; height:10px; border-radius:50%;
+    background: rgba(255,255,255,.5); filter: blur(4px);
+    transform: translateX(-50%); opacity:0; pointer-events:none;
+  }
+  .candle.out .smoke{ animation: smoke 1.6s ease-out forwards; }
+  @keyframes smoke{
+    0%{ opacity:.7; transform: translate(-50%,0) scale(.6); }
+    100%{ opacity:0; transform: translate(-30%,-70px) scale(2.8); }
+  }
+
+  .tier-top{
+    position:relative; width:170px; height:70px;
+    background: linear-gradient(180deg, #ffd1de, var(--rose));
+    border-radius: 16px 16px 8px 8px;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.06);
+  }
+  .tier-top::before, .tier-bot::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:20px;
+    background:#fff; border-radius: 16px 16px 0 0;
+  }
+  .tier-top::after, .tier-bot::after{
+    content:''; position:absolute; top:20px; left:0; right:0; height:16px;
+    background: radial-gradient(circle at 12px 0, #fff 11px, transparent 12px) 0 0 / 24px 16px repeat-x;
+  }
+  .tier-bot{
+    position:relative; width:252px; height:92px;
+    background: linear-gradient(180deg, #e2d4fb, var(--lavender));
+    border-radius: 18px 18px 12px 12px;
+    box-shadow: inset 0 -10px 0 rgba(0,0,0,.07);
+  }
+  .tier-bot span{
+    position:absolute; bottom:12px; left:0; right:0; text-align:center;
+    font-size:20px; letter-spacing:.2em;
+  }
+  .plate{
+    width:300px; height:16px; border-radius:50%;
+    background: linear-gradient(180deg, #fff, var(--gold));
+    box-shadow: 0 18px 30px -8px rgba(0,0,0,.6);
+    margin-top:-4px;
+  }
+
+  .cake-actions{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .cake-msg{ min-height:30px; margin-top:20px; font-weight:600; color: var(--gold); }
+
+  /* ============================================================
+     SCENE 3 — LETTER
+     ============================================================ */
+  .letter{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: clamp(26px, 6vw, 42px) clamp(22px, 6vw, 40px);
+    text-align:right;
+    width:100%;
+    box-shadow: 0 30px 50px -26px rgba(0,0,0,.7);
+    position:relative;
+    margin-top:20px;
+  }
+  .letter::before{
+    content:'💌'; position:absolute; top:-22px; right:26px; font-size:34px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.3));
+  }
+  .letter h2{
+    font-family: var(--font-head); font-weight:700;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: var(--rose-deep);
+    margin-bottom:14px; line-height:1.5;
+  }
+  .letter p{ line-height:2.05; font-size:1.04rem; color: var(--ink-soft); margin-bottom:14px; }
+  .letter p.line{ opacity:0; transform: translateY(10px); animation: lineIn .7s ease forwards; }
+  @keyframes lineIn{ to{ opacity:1; transform:none; } }
+  .letter .sign{
+    font-family: var(--font-head); font-weight:700; font-size:1.5rem;
+    color: var(--rose-deep); text-align:left; margin:8px 0 0;
+  }
+
+  /* ============================================================
+     SCENE 4 — SCRATCH COUPONS
+     ============================================================ */
+  .coupons{
+    display:grid; grid-template-columns: repeat(2, minmax(0,1fr));
+    gap:14px; width:100%; margin-top:26px;
+  }
+  @media (max-width:440px){ .coupons{ grid-template-columns:1fr; } }
+
+  .coupon{
+    position:relative; height:158px; border-radius:20px; overflow:hidden;
+    background: var(--paper); color: var(--ink);
+    box-shadow: 0 18px 30px -18px rgba(0,0,0,.7);
+  }
+  .coupon-in{
+    position:absolute; inset:0; padding:14px 16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    text-align:center;
+  }
+  .coupon-in .e{ font-size:30px; }
+  .coupon-in h3{ font-family: var(--font-head); font-size:1.25rem; color: var(--rose-deep); line-height:1.4; }
+  .coupon-in p{ font-size:.86rem; line-height:1.7; color: var(--ink-soft); }
+  .coupon canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    touch-action:none; cursor: grab;
+    transition: opacity .5s ease;
+  }
+  .coupon.revealed canvas{ opacity:0; pointer-events:none; }
+
+  .progress{ margin-top:18px; font-weight:700; color: var(--gold); }
+
+  /* ============================================================
+     SCENE 5 — FINALE
+     ============================================================ */
+  .big-heart{ font-size:84px; display:inline-block; animation: beat 1.3s ease-in-out infinite; filter: drop-shadow(0 10px 24px rgba(255,127,163,.6)); }
+  @keyframes beat{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.18);} }
+  .final-card{
+    margin-top:24px; width:100%;
+    background: rgba(255,255,255,.08);
+    border:1.5px solid rgba(255,211,107,.4);
+    border-radius:22px; padding:22px 20px;
+    line-height:2; font-size:1.05rem;
+  }
+  .final-card strong{ color: var(--gold); }
+
+  /* ============================================================
+     SCENE — MEMORIES CAROUSEL
+     ============================================================ */
+  .mem-card{
+    width:100%; margin-top:24px;
+    background: var(--paper); color: var(--ink);
+    border-radius:22px; overflow:hidden; text-align:right;
+    box-shadow: 0 30px 50px -26px rgba(0,0,0,.7);
+    touch-action: pan-y;
+  }
+  .mem-card.swap-next{ animation: memNext .45s var(--ease-bounce) both; }
+  .mem-card.swap-prev{ animation: memPrev .45s var(--ease-bounce) both; }
+  @keyframes memNext{ from{ opacity:0; transform: translateX(-36px) scale(.98);} to{ opacity:1; transform:none;} }
+  @keyframes memPrev{ from{ opacity:0; transform: translateX(36px) scale(.98);} to{ opacity:1; transform:none;} }
+
+  .mem-photo{
+    position:relative; aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #ffd1de, var(--lavender));
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .mem-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mem-photo .ph{ font-size:64px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+  .mem-count{
+    position:absolute; top:12px; left:12px;
+    background: rgba(42,19,48,.65); color: var(--cream);
+    font-weight:700; font-size:.8rem; padding:4px 12px; border-radius:999px;
+  }
+  .mem-body{ padding:18px 22px 22px; }
+  .mem-date{
+    display:inline-block; background:#FFE3EA; color: var(--rose-deep);
+    font-weight:700; font-size:.78rem; padding:4px 12px; border-radius:999px; margin-bottom:10px;
+  }
+  .mem-body h3{
+    font-family: var(--font-head); font-weight:700; font-size:1.6rem; line-height:1.5;
+    color: var(--ink); margin-bottom:6px;
+  }
+  .mem-body p{ line-height:2; font-size:1.02rem; color: var(--ink-soft); }
+
+  .mem-nav{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:20px; }
+  .mem-nav button{
+    width:48px; height:48px; border-radius:50%;
+    background: rgba(255,255,255,.1); border:1.5px solid rgba(255,246,236,.3);
+    font-size:1.3rem; transition: transform .25s var(--ease-bounce), opacity .2s;
+  }
+  .mem-nav button:hover:not(:disabled){ transform: scale(1.1); }
+  .mem-nav button:disabled{ opacity:.3; cursor:default; }
+  .mem-dots{ display:flex; gap:8px; align-items:center; }
+  .mem-dots i{
+    width:8px; height:8px; border-radius:50%; background: rgba(255,246,236,.3);
+    transition: all .3s var(--ease-bounce);
+  }
+  .mem-dots i.on{ width:22px; border-radius:6px; background: var(--gold); }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform: translate(-50%,40px);
+    background: var(--cream); color: var(--ink);
+    padding:10px 18px; border-radius:999px; font-weight:600; font-size:.92rem;
+    opacity:0; transition: all .35s var(--ease-bounce); z-index:80; max-width:90vw; text-align:center;
+  }
+  .toast.show{ opacity:1; transform: translate(-50%,0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .balloons-bg, .stars-bg{ display:none; }
+    .letter p.line{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stars-bg" id="starsBg" aria-hidden="true"></div>
+  <div class="balloons-bg" id="balloonsBg" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="app">
+
+    <!-- SCENE 1 : GIFT BOX -->
+    <section class="scene active" id="sGift">
+      <p class="eyebrow" id="giftEyebrow"></p>
+      <h1 class="scene-title" id="giftTitle"></h1>
+      <div class="gift-wrap">
+        <div class="gift" id="gift" role="button" tabindex="0" aria-label="افتحي الهدية">
+          <div class="gift-glow"></div>
+          <div class="gift-box"></div>
+          <div class="gift-lid"></div>
+        </div>
+      </div>
+      <p class="hint" id="giftHint"></p>
+    </section>
+
+    <!-- SCENE 2 : CAKE -->
+    <section class="scene" id="sCake">
+      <h2 class="scene-title" id="cakeTitle"></h2>
+      <p class="scene-sub" id="cakeSub"></p>
+      <div class="cake-stage">
+        <div class="candles" id="candles"></div>
+        <div class="tier-top"></div>
+        <div class="tier-bot"><span>💗 💗 💗</span></div>
+        <div class="plate"></div>
+      </div>
+      <div class="cake-actions" id="cakeActions">
+        <button class="btn" id="blowBtn" type="button">انفخي الشموع 🕯️</button>
+        <button class="btn ghost" id="micBtn" type="button">🎤 انفخي بصوتك</button>
+      </div>
+      <p class="cake-msg" id="cakeMsg"></p>
+      <button class="btn" id="toLetterBtn" type="button" hidden>افتحي رسالتي 💌</button>
+    </section>
+
+    <!-- SCENE 3 : LETTER -->
+    <section class="scene" id="sLetter">
+      <div class="letter" id="letter"></div>
+      <button class="btn" id="toMemoriesBtn" type="button">تعالي نتذكّر معًا 📸</button>
+    </section>
+
+    <!-- SCENE : MEMORIES -->
+    <section class="scene" id="sMemories">
+      <h2 class="scene-title" id="memTitle"></h2>
+      <p class="scene-sub" id="memSub"></p>
+      <div class="mem-card" id="memCard">
+        <div class="mem-photo" id="memPhoto"></div>
+        <div class="mem-body">
+          <span class="mem-date" id="memDate"></span>
+          <h3 id="memHead"></h3>
+          <p id="memText"></p>
+        </div>
+      </div>
+      <div class="mem-nav">
+        <button id="memPrev" type="button" aria-label="السابق">→</button>
+        <div class="mem-dots" id="memDots"></div>
+        <button id="memNext" type="button" aria-label="التالي">←</button>
+      </div>
+      <button class="btn" id="toCouponsBtn" type="button" hidden>وهناك المزيد من الهدايا 🎁</button>
+    </section>
+
+    <!-- SCENE 4 : COUPONS -->
+    <section class="scene" id="sCoupons">
+      <h2 class="scene-title" id="couponsTitle"></h2>
+      <p class="scene-sub" id="couponsSub"></p>
+      <div class="coupons" id="coupons"></div>
+      <p class="progress" id="progress"></p>
+      <button class="btn" id="toFinaleBtn" type="button" hidden>الهدية الأخيرة… 💝</button>
+    </section>
+
+    <!-- SCENE 5 : FINALE -->
+    <section class="scene" id="sFinale">
+      <span class="big-heart">💖</span>
+      <h2 class="scene-title" id="finalTitle" style="margin-top:6px;"></h2>
+      <div class="final-card" id="finalCard"></div>
+      <button class="btn ghost" id="replayBtn" type="button">↻ من البداية</button>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+
+  /* ============================================================
+     🎂 خصّصها هنا — هذا هو القسم الوحيد الذي تحتاج تعديله.
+     ملاحظة: الصفات والأفعال في العربية تتغير حسب الجنس.
+     الخطاب هنا موجّه لأنثى؛ عدّل كلام المتحدث (أنت) بما يناسبك.
+     ============================================================ */
+  const CONFIG = {
+    partnerName: "حبيبتي",     // اسمها أو لقبها
+    yourName: "اسمك",          // اسمك (يظهر في توقيع الرسالة)
+
+    // اختياري: ضع تاريخ ووقت عيد ميلادها لتبقى الهدية مقفلة حتى ذلك الوقت.
+    // اتركه فارغًا "" لفتح الهدية فورًا.   مثال: "2026-12-20T00:00:00"
+    unlockAt: "",
+
+    candles: 3,                // عدد الشموع على الكعكة
+
+    giftEyebrow: "أول عيد ميلاد لكِ معي",
+    giftTitle: "لديّ شيء <em>خاص</em> لكِ…",
+
+    cakeTitleBefore: "تمنّي أمنية…",
+    cakeSubBefore: "أغمضي عينيكِ، تمنّي شيئًا جميلًا، ثم انفخي الشموع.",
+    cakeTitleAfter: "كل عام وأنتِ بخير! 🎉",
+    cakeMsgAfter: "أتمنى أن تتحقق أمنيتكِ… وأن أكون جزءًا منها.",
+
+    letterTitle: "إلى أجمل ما حدث لي",
+    letterParagraphs: [
+      "هذا أول عيد ميلاد لكِ معي، وقد أردته أن يكون مختلفًا، لأنكِ مختلفة عن كل من عرفت.",
+      "منذ دخلتِ حياتي صارت الأيام أخف، والضحكات أكثر، وصرتُ أنتظر الغد بشغف لم أعرفه من قبل. أنتِ لا تدركين كم تغيّر فيّ بسببكِ.",
+      "لا أملك هدية تُشبهكِ، لكنني جمعتُ لكِ هذه الصفحات بكل ما في قلبي، ولن تكون الأخيرة.",
+      "أتمنى لكِ عامًا مليئًا بما تحبين، وأتمنى أن أكون بجانبكِ في كل خطوة منه."
+    ],
+    letterSign: "كل عام وأنتِ بخير، {you}",
+
+    // ذكرياتكما — عدّل أو أضف أو احذف كما تشاء.
+    // لإضافة صورة: ضعها بجانب الملف في مجلد photos واكتب مثلًا  photo: "photos/1.jpg"
+    memoriesTitle: "ذكرياتنا معًا",
+    memoriesSub: "مرّي معي على أجمل اللحظات التي جمعتنا ←",
+    memories: [
+      {
+        emoji: "👀", date: "اليوم الذي بدأ فيه كل شيء",
+        title: "أول مرة التقت أعيننا",
+        text: "لم أكن أعلم أن لحظة عابرة ستصبح بداية أجمل قصة في حياتي. لكن قلبي عرف قبل عقلي.",
+        photo: ""
+      },
+      {
+        emoji: "💬", date: "الرسالة الأولى",
+        title: "أول رسالة بيننا",
+        text: "كتبتُها ومسحتُها عشر مرات قبل أن أرسلها. وحين وصل ردّكِ ابتسمتُ كأنني ربحت العالم كله.",
+        photo: ""
+      },
+      {
+        emoji: "☕", date: "الموعد الأول",
+        title: "أول موعد لنا",
+        text: "كنا متوترين ونضحك على أي شيء. ومرّت الساعات كأنها دقائق، ولم أرغب أن ينتهي المساء.",
+        photo: ""
+      },
+      {
+        emoji: "😂", date: "ليلة لا تُنسى",
+        title: "الضحكة التي لن أنساها",
+        text: "تلك الليلة التي لم نتوقف فيها عن الضحك حتى وجعتنا بطوننا. أتذكرها كلما كان يومي ثقيلًا فيخفّ فورًا.",
+        photo: ""
+      },
+      {
+        emoji: "✈️", date: "مغامرتنا الأولى",
+        title: "أول رحلة معًا",
+        text: "اكتشفنا أماكن جديدة، لكن أجمل ما اكتشفته هو كيف يبدو العالم حين تكونين بجانبي.",
+        photo: ""
+      },
+      {
+        emoji: "🌧️", date: "وقت كان فيه كل شيء صعبًا",
+        title: "اليوم الذي لم تتركيني فيه",
+        text: "حين كان كل شيء ثقيلًا، كان وجودكِ كافيًا ليصبح كل شيء أخف. لن أنسى هذا أبدًا.",
+        photo: ""
+      },
+      {
+        emoji: "🎂", date: "اليوم",
+        title: "أول عيد ميلاد لكِ معي",
+        text: "وها نحن هنا، نحتفل بكِ لأول مرة. وأنا أعدكِ أن تكون هذه أولى احتفالاتنا فقط.",
+        photo: ""
+      }
+    ],
+
+    couponsTitle: "قسائم هدايا لكِ",
+    couponsSub: "اخدشي كل بطاقة بإصبعكِ لتكتشفي ما أخبّئه لكِ ✨",
+    coupons: [
+      { emoji: "🍽️", title: "عشاء على ضوء الشموع", text: "في مطعمكِ المفضل، أو أطبخ لكِ بنفسي… والاختيار لكِ." },
+      { emoji: "🎬", title: "ليلة أفلام كاملة", text: "أنتِ تختارين كل الأفلام، وأنا أحضّر كل الوجبات الخفيفة." },
+      { emoji: "🌅", title: "يوم بقيادتكِ", text: "نذهب أينما تريدين ونفعل ما تحبين، وأنا فقط أرافقكِ." },
+      { emoji: "🤗", title: "عناق مفتوح", text: "قسيمة صالحة في أي وقت وأي مكان، بلا حدّ أقصى." }
+    ],
+    couponsDone: "اكتشفتِ كل الهدايا! 🎉",
+
+    finalTitle: "وهدية أخيرة…",
+    finalLines: [
+      "أجمل هدية عندي هي أن أكون بجانبكِ في <strong>كل عيد ميلاد قادم</strong>.",
+      "أحبكِ اليوم، وغدًا، وفي كل عام."
+    ]
+  };
+
+  /* ============================================================
+     العرض — لا داعي للتعديل تحت هذا السطر
+     ============================================================ */
+  const $ = id => document.getElementById(id);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nf = new Intl.NumberFormat('ar-EG');
+
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* ---------- confetti engine ---------- */
+  const cv = $('confetti'), cx = cv.getContext('2d');
+  let W = 0, H = 0, parts = [], raf = null;
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const COLORS = ['#FF7FA3','#FFD36B','#C9B3F2','#FFFFFF','#FF9A3C','#7FE3C0'];
+
+  function confetti(x, y, count, power){
+    if (reduced) return;
+    power = power || 1;
+    for (let i = 0; i < count; i++){
+      const a = Math.random() * Math.PI * 2;
+      const s = (3 + Math.random() * 9) * power;
+      parts.push({
+        x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6 * power,
+        w: 6 + Math.random()*6, h: 4 + Math.random()*6,
+        r: Math.random()*Math.PI, vr: (Math.random()-.5)*.35,
+        c: COLORS[(Math.random()*COLORS.length)|0], life: 1
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function loop(){
+    cx.clearRect(0,0,W,H);
+    parts = parts.filter(p => p.y < H + 30 && p.life > 0);
+    parts.forEach(p => {
+      p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .004;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+      cx.globalAlpha = Math.max(0, p.life);
+      cx.fillStyle = p.c; cx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      cx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(loop) : null;
+    if (!raf) cx.clearRect(0,0,W,H);
+  }
+  function celebrate(){
+    confetti(W*.15, H*.85, 70, 1.3);
+    confetti(W*.85, H*.85, 70, 1.3);
+    setTimeout(() => confetti(W*.5, H*.5, 90, 1.2), 350);
+    setTimeout(() => confetti(W*.3, H*.3, 50, 1), 800);
+    setTimeout(() => confetti(W*.7, H*.3, 50, 1), 1100);
+  }
+
+  /* ---------- ambient: twinkling stars + balloons ---------- */
+  const starsBg = $('starsBg');
+  if (!reduced){
+    for (let i = 0; i < 38; i++){
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.animationDelay = (Math.random()*3) + 's';
+      s.style.animationDuration = (2.5 + Math.random()*3) + 's';
+      starsBg.appendChild(s);
+    }
+    const bg = $('balloonsBg'), bl = ['🎈','🎈','🎀','✨'];
+    setInterval(() => {
+      if (document.hidden) return;
+      const b = document.createElement('span');
+      b.className = 'balloon';
+      b.textContent = bl[(Math.random()*bl.length)|0];
+      b.style.left = Math.random()*100 + 'vw';
+      b.style.fontSize = (22 + Math.random()*20) + 'px';
+      b.style.setProperty('--drift', (Math.random()*80 - 40) + 'px');
+      b.style.animationDuration = (9 + Math.random()*6) + 's';
+      bg.appendChild(b);
+      b.addEventListener('animationend', () => b.remove());
+    }, 1800);
+  }
+
+  /* ---------- text content ---------- */
+  $('giftEyebrow').textContent = CONFIG.giftEyebrow;
+  $('giftTitle').innerHTML = CONFIG.giftTitle;
+  $('cakeTitle').textContent = CONFIG.cakeTitleBefore;
+  $('cakeSub').textContent = CONFIG.cakeSubBefore;
+  $('couponsTitle').textContent = CONFIG.couponsTitle;
+  $('couponsSub').textContent = CONFIG.couponsSub;
+  $('finalTitle').textContent = CONFIG.finalTitle;
+  $('finalCard').innerHTML = CONFIG.finalLines.map(l => `<p>${l}</p>`).join('');
+
+  /* ---------- scene navigation ---------- */
+  let couponsReady = false;
+  function show(id){
+    document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+    $(id).classList.add('active');
+    window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' });
+    if (id === 'sLetter') renderLetter();
+    if (id === 'sMemories') buildMemories();
+    if (id === 'sCoupons' && !couponsReady){ couponsReady = true; requestAnimationFrame(buildCoupons); }
+  }
+
+  /* ============================================================
+     SCENE 1 — gift box (with optional time lock)
+     ============================================================ */
+  const gift = $('gift');
+  const unlockTime = CONFIG.unlockAt ? new Date(CONFIG.unlockAt).getTime() : 0;
+  const isLocked = () => unlockTime && !isNaN(unlockTime) && Date.now() < unlockTime;
+
+  function fmtLeft(ms){
+    const s = Math.max(0, Math.floor(ms/1000));
+    const d = Math.floor(s/86400), h = Math.floor(s/3600)%24, m = Math.floor(s/60)%60, sec = s%60;
+    const parts = [];
+    if (d) parts.push(nf.format(d) + ' يوم');
+    parts.push(nf.format(h) + ' ساعة', nf.format(m) + ' دقيقة', nf.format(sec) + ' ثانية');
+    return parts.join(' و ');
+  }
+  function refreshHint(){
+    if (isLocked()){
+      gift.classList.add('locked');
+      $('giftHint').textContent = 'ستُفتح الهدية بعد: ' + fmtLeft(unlockTime - Date.now());
+    } else {
+      gift.classList.remove('locked');
+      $('giftHint').textContent = 'المسي الهدية لتفتحيها';
+    }
+  }
+  refreshHint();
+  if (unlockTime) setInterval(refreshHint, 1000);
+
+  function openGift(){
+    if (gift.classList.contains('open')) return;
+    if (isLocked()){ toast('صبرًا يا حبيبتي… ما زال الوقت مبكرًا 😉'); return; }
+    gift.classList.add('open');
+    const r = gift.getBoundingClientRect();
+    confetti(r.left + r.width/2, r.top + r.height/2, 80, 1.1);
+    setTimeout(() => show('sCake'), 1100);
+  }
+  gift.addEventListener('click', openGift);
+  gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); } });
+
+  /* ============================================================
+     SCENE 2 — cake & candles
+     ============================================================ */
+  const candlesEl = $('candles');
+  const n = Math.max(1, Math.min(7, CONFIG.candles));
+  for (let i = 0; i < n; i++){
+    const c = document.createElement('div');
+    c.className = 'candle';
+    c.tabIndex = 0;
+    c.setAttribute('role','button');
+    c.setAttribute('aria-label','اطفئي الشمعة');
+    c.innerHTML = '<span class="flame"></span><span class="smoke"></span>';
+    const out = () => { blow(c); };
+    c.addEventListener('click', out);
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); out(); } });
+    candlesEl.appendChild(c);
+  }
+
+  let allOutDone = false;
+  function blow(c){
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    checkAllOut();
+  }
+  function checkAllOut(){
+    const left = candlesEl.querySelectorAll('.candle:not(.out)').length;
+    if (left === 0 && !allOutDone){
+      allOutDone = true;
+      stopMic();
+      setTimeout(celebrateCake, 500);
+    }
+  }
+  function blowAll(){
+    const list = [...candlesEl.querySelectorAll('.candle:not(.out)')];
+    list.forEach((c, i) => setTimeout(() => blow(c), i * 180));
+  }
+  function celebrateCake(){
+    $('cakeTitle').textContent = CONFIG.cakeTitleAfter;
+    $('cakeSub').textContent = '';
+    $('cakeMsg').textContent = CONFIG.cakeMsgAfter;
+    $('cakeActions').style.display = 'none';
+    $('toLetterBtn').hidden = false;
+    celebrate();
+  }
+  $('blowBtn').addEventListener('click', blowAll);
+  $('toLetterBtn').addEventListener('click', () => show('sLetter'));
+
+  /* optional: blow into the microphone */
+  let micStream = null, micCtx = null, micRaf = null;
+  function stopMic(){
+    if (micRaf){ cancelAnimationFrame(micRaf); micRaf = null; }
+    if (micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+    if (micCtx){ micCtx.close(); micCtx = null; }
+  }
+  $('micBtn').addEventListener('click', async () => {
+    if (micStream) return;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+      micCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = micCtx.createMediaStreamSource(micStream);
+      const an = micCtx.createAnalyser(); an.fftSize = 512;
+      src.connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      let hot = 0;
+      toast('الآن انفخي بقوة في الميكروفون 🌬️');
+      const tick = () => {
+        an.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++){ const v = (buf[i]-128)/128; sum += v*v; }
+        const rms = Math.sqrt(sum / buf.length);
+        hot = rms > .16 ? hot + 1 : Math.max(0, hot - 1);
+        if (hot > 4){ blowAll(); stopMic(); return; }
+        micRaf = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch (err){
+      micStream = null;
+      toast('لم أتمكن من الوصول للميكروفون، المسي الشموع أو اضغطي الزر 🕯️');
+    }
+  });
+
+  /* ============================================================
+     SCENE 3 — letter (lines appear one by one)
+     ============================================================ */
+  let letterBuilt = false;
+  function renderLetter(){
+    if (letterBuilt) return;
+    letterBuilt = true;
+    const box = $('letter');
+    const h = document.createElement('h2');
+    h.textContent = CONFIG.letterTitle;
+    box.appendChild(h);
+    CONFIG.letterParagraphs.forEach((t, i) => {
+      const p = document.createElement('p');
+      p.className = 'line';
+      p.style.animationDelay = (0.5 + i * 0.9) + 's';
+      p.textContent = t;
+      box.appendChild(p);
+    });
+    const s = document.createElement('p');
+    s.className = 'sign line';
+    s.style.animationDelay = (0.5 + CONFIG.letterParagraphs.length * 0.9) + 's';
+    s.textContent = CONFIG.letterSign.replace('{you}', CONFIG.yourName);
+    box.appendChild(s);
+  }
+  $('toMemoriesBtn').addEventListener('click', () => show('sMemories'));
+  $('toCouponsBtn').addEventListener('click', () => show('sCoupons'));
+
+  /* ============================================================
+     SCENE — memories carousel (swipe, arrows, keyboard)
+     ============================================================ */
+  let memIdx = 0, memBuilt = false;
+  const mems = CONFIG.memories;
+
+  function buildMemories(){
+    if (memBuilt) return;
+    memBuilt = true;
+    $('memTitle').textContent = CONFIG.memoriesTitle;
+    $('memSub').textContent = CONFIG.memoriesSub;
+    const dots = $('memDots');
+    mems.forEach(() => dots.appendChild(document.createElement('i')));
+    renderMemory(0);
+  }
+
+  function renderMemory(dir){
+    const m = mems[memIdx];
+    const photo = $('memPhoto');
+    photo.innerHTML = '';
+    const fallback = () => {
+      photo.innerHTML = '';
+      const e = document.createElement('span');
+      e.className = 'ph'; e.textContent = m.emoji || '💗';
+      photo.appendChild(e);
+      appendCount();
+    };
+    const appendCount = () => {
+      const c = document.createElement('span');
+      c.className = 'mem-count';
+      c.textContent = nf.format(memIdx + 1) + ' / ' + nf.format(mems.length);
+      photo.appendChild(c);
+    };
+    if (m.photo){
+      const img = document.createElement('img');
+      img.src = m.photo; img.alt = m.title;
+      img.addEventListener('error', fallback);
+      photo.appendChild(img);
+      appendCount();
+    } else {
+      fallback();
+    }
+    $('memDate').textContent = m.date;
+    $('memHead').textContent = m.title;
+    $('memText').textContent = m.text;
+
+    [...$('memDots').children].forEach((d, i) => d.classList.toggle('on', i === memIdx));
+    $('memPrev').disabled = memIdx === 0;
+    $('memNext').disabled = memIdx === mems.length - 1;
+    if (memIdx === mems.length - 1) $('toCouponsBtn').hidden = false;
+
+    const card = $('memCard');
+    card.classList.remove('swap-next', 'swap-prev');
+    if (dir){
+      void card.offsetWidth;                       // restart the animation
+      card.classList.add(dir > 0 ? 'swap-next' : 'swap-prev');
+    }
+  }
+
+  function goMemory(step){
+    const next = memIdx + step;
+    if (next < 0 || next >= mems.length) return;
+    memIdx = next;
+    renderMemory(step);
+    const r = $('memCard').getBoundingClientRect();
+    confetti(r.left + r.width/2, r.top + 40, 10, .5);
+  }
+  $('memNext').addEventListener('click', () => goMemory(1));
+  $('memPrev').addEventListener('click', () => goMemory(-1));
+
+  // swipe: in right-to-left reading, swiping toward the left = next
+  let swipeX = null;
+  const memCard = $('memCard');
+  memCard.addEventListener('pointerdown', e => { swipeX = e.clientX; });
+  memCard.addEventListener('pointerup', e => {
+    if (swipeX === null) return;
+    const dx = e.clientX - swipeX; swipeX = null;
+    if (Math.abs(dx) > 50) goMemory(dx < 0 ? 1 : -1);
+  });
+  memCard.addEventListener('pointercancel', () => { swipeX = null; });
+  document.addEventListener('keydown', e => {
+    if (!$('sMemories').classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') goMemory(1);
+    if (e.key === 'ArrowRight') goMemory(-1);
+  });
+
+  /* ============================================================
+     SCENE 4 — scratch-off coupons
+     ============================================================ */
+  let revealed = 0;
+  function updateProgress(){
+    const total = CONFIG.coupons.length;
+    $('progress').textContent = revealed >= total
+      ? CONFIG.couponsDone
+      : 'اكتشفتِ ' + nf.format(revealed) + ' من ' + nf.format(total);
+  }
+
+  function buildCoupons(){
+    const wrap = $('coupons');
+    CONFIG.coupons.forEach(cp => {
+      const card = document.createElement('div');
+      card.className = 'coupon';
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label','اخدشي البطاقة (أو اضغطي Enter للكشف)');
+      card.innerHTML =
+        '<div class="coupon-in"><span class="e"></span><h3></h3><p></p></div><canvas></canvas>';
+      card.querySelector('.e').textContent = cp.emoji;
+      card.querySelector('h3').textContent = cp.title;
+      card.querySelector('p').textContent = cp.text;
+      wrap.appendChild(card);
+      setupScratch(card);
+    });
+    updateProgress();
+  }
+
+  function setupScratch(card){
+    const canvas = card.querySelector('canvas');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = canvas.getBoundingClientRect();
+    const w = canvas.width = Math.max(1, Math.round(r.width * dpr));
+    const h = canvas.height = Math.max(1, Math.round(r.height * dpr));
+    const ctx = canvas.getContext('2d', { willReadFrequently:true });
+
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#FFE49A'); g.addColorStop(.5, '#F2A93B'); g.addColorStop(1, '#FFD36B');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(74,34,56,.55)';
+    ctx.font = '700 ' + (20 * dpr) + 'px Cairo, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('✨ اخدشي هنا ✨', w/2, h/2);
+
+    let drawing = false, last = null, moves = 0, done = false;
+
+    function pos(e){
+      const b = canvas.getBoundingClientRect();
+      return { x: (e.clientX - b.left) * dpr, y: (e.clientY - b.top) * dpr };
+    }
+    function scratch(p){
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = 38 * dpr; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      if (last){ ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+      else { ctx.arc(p.x, p.y, 19 * dpr, 0, Math.PI*2); ctx.fill(); }
+      last = p;
+      if (++moves % 5 === 0) check();
+    }
+    function cleared(){
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let total = 0, clear = 0;
+      for (let i = 3; i < data.length; i += 64){ total++; if (data[i] === 0) clear++; }
+      return clear / total;
+    }
+    function check(){
+      if (done) return;
+      if (cleared() > .5) reveal();
+    }
+    function reveal(){
+      if (done) return;
+      done = true;
+      card.classList.add('revealed');
+      revealed++;
+      updateProgress();
+      const b = card.getBoundingClientRect();
+      confetti(b.left + b.width/2, b.top + b.height/2, 36, .8);
+      if (revealed >= CONFIG.coupons.length){
+        setTimeout(() => { celebrate(); $('toFinaleBtn').hidden = false; }, 500);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (done) return;
+      drawing = true; last = null;
+      try { canvas.setPointerCapture(e.pointerId); } catch(_){}
+      scratch(pos(e));
+    });
+    canvas.addEventListener('pointermove', e => { if (drawing && !done) scratch(pos(e)); });
+    const end = () => { drawing = false; last = null; check(); };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); reveal(); }
+    });
+  }
+
+  $('toFinaleBtn').addEventListener('click', () => { show('sFinale'); setTimeout(celebrate, 400); });
+
+  /* ============================================================
+     SCENE 5 — finale
+     ============================================================ */
+  $('replayBtn').addEventListener('click', () => location.reload());
+
+})();
+</script>
+</body>
+</html>
